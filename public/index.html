@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sentinela · Monitoramento de sites</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="layout">
+<aside>
+<div>
+<div class="brand">
+<span class="brand-icon">◉</span>sentinela</div>
+<small>Seu próximo incidente, à vista.</small>
+</div>
+<nav>
+<button class="active" data-tab="overview">◫ Visão geral</button>
+<button data-tab="incidents">≋ Incidentes</button>
+<button id="export">⇩ Exportar histórico</button>
+</nav>
+<div class="sidebar-note">Verificações pelo servidor<br>Histórico dos últimos 30 dias<button id="logout" hidden>Sair do painel</button>
+</div>
+</aside>
+<main>
+<div class="top">
+<span>Workspace / Monitoramento</span>
+<span class="tag" id="sync">Atualizando…</span>
+</div>
+<div class="heading">
+<div>
+<div class="eyebrow">Disponibilidade em perspectiva</div>
+<h1>De olho no que importa.</h1>
+<p>Acompanhe seus sites e encontre incidentes em um só lugar.</p>
+</div>
+<div class="actions">
+<button id="refresh">Atualizar painel</button>
+<button class="primary" id="add">+ Novo monitor</button>
+</div>
+</div>
+<div id="demo-banner" class="banner" hidden>Dados simulados para explorar o painel. Os monitores de demonstração começam pausados e não fazem requisições.</div>
+<section class="metrics" id="metrics">
+</section>
+<section id="overview">
+<div class="card">
+<div class="card-head">
+<div>
+<h2>Seus monitores</h2>
+<p>Últimas 30 verificações por serviço</p>
+</div>
+<span class="badge" id="count">
+</span>
+</div>
+<div class="filters">
+<input id="search" aria-label="Buscar monitor" placeholder="Buscar por nome ou URL">
+<select id="filter" aria-label="Filtrar estado">
+<option value="all">Todos os estados</option>
+<option value="up">Disponíveis</option>
+<option value="down">Indisponíveis</option>
+<option value="paused">Pausados</option>
+<option value="pending">Aguardando verificação</option>
+</select>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Serviço</th>
+<th>Estado</th>
+<th>Disponibilidade · 24h</th>
+<th>Histórico</th>
+<th>Última verificação</th>
+<th>Ações</th>
+</tr>
+</thead>
+<tbody id="monitors">
+</tbody>
+</table>
+</div>
+<div class="empty" id="empty" hidden>
+<strong>Seu primeiro monitor começa aqui.</strong>Cadastre uma URL ou explore uma demonstração.<br>
+<br>
+<button id="demo">Carregar demonstração</button>
+</div>
+</div>
+<div class="two-col">
+<div class="card">
+<div class="card-head">
+<h2>Atividade recente</h2>
+<span class="muted">Incidentes</span>
+</div>
+<div class="pad" id="recent">
+</div>
+</div>
+<div class="card">
+<div class="card-head">
+<h2>Como a medição funciona</h2>
+</div>
+<div class="pad">
+<p>Uma resposta HTTP de 200 a 399 é considerada disponível. Erros de rede e respostas de 400 a 599 abrem um incidente.</p>
+<br>
+<p>A disponibilidade é a proporção de verificações bem-sucedidas nas últimas 24 horas. Não representa uma garantia de SLA.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="incidents" hidden>
+<div class="card">
+<div class="card-head">
+<h2>Histórico de incidentes</h2>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Serviço</th>
+<th>Motivo</th>
+<th>Início</th>
+<th>Resolução</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody id="incident-rows">
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<footer>As verificações automáticas funcionam enquanto o servidor Sentinela estiver em execução. Alertas disponíveis neste painel.</footer>
+</main>
+</div>
+<dialog id="monitor-dialog">
+<h2>Novo monitor</h2>
+<form id="monitor-form">
+<label for="name">Nome do serviço</label>
+<input id="name" maxlength="80" required placeholder="Meu site">
+<label for="url">URL pública</label>
+<input id="url" type="url" maxlength="2048" required placeholder="https://exemplo.com">
+<label for="interval">Verificar a cada</label>
+<select id="interval">
+<option value="1">1 minuto</option>
+<option value="5" selected>5 minutos</option>
+<option value="15">15 minutos</option>
+<option value="30">30 minutos</option>
+<option value="60">1 hora</option>
+</select>
+<p class="form-note">Use sites que você administra ou tem autorização para monitorar. Endereços de redes privadas são bloqueados.</p>
+<div class="form-actions">
+<button type="button" data-close="#monitor-dialog">Cancelar</button>
+<button class="primary" id="save">Criar monitor</button>
+</div>
+</form>
+</dialog>
+<div id="login" hidden>
+<form class="login-card" id="login-form">
+<div class="brand">
+<span class="brand-icon">◉</span>sentinela</div>
+<h2>Acesse seu workspace</h2>
+<label for="password">Senha</label>
+<input type="password" id="password" autocomplete="current-password" required>
+<button class="primary">Entrar</button>
+</form>
+</div>
+<div id="toast" role="status" hidden>
+</div>
+<script type="module" src="/app.js">
+</script>
+</body>
+</html>
